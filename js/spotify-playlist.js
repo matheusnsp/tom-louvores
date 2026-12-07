@@ -201,7 +201,7 @@
     }
     return api(`/users/${encodeURIComponent(me.id)}/playlists`, {
       method: "POST",
-      body: JSON.stringify({ name: NOME_PLAYLIST, public: false, description: "Louvores cantados nos cultos da Igreja Nova Vida Botafogo · montada pelo Tom Louvores" }),
+      body: JSON.stringify({ name: NOME_PLAYLIST, public: true, description: "Louvores cantados nos cultos da Igreja Nova Vida Botafogo · montada pelo Tom Louvores" }),
     });
   }
   async function gravarPlaylist(uris) {
