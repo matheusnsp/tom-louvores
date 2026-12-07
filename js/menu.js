@@ -43,6 +43,7 @@ const MN_ICO = {
   editar:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
   entrar:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>`,
   escala:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3"/><path d="M18 14.5a5.5 5.5 0 0 1 2.5 5.5"/></svg>`,
+  spotify: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-.9 6.5-.6 9.2 1"/><path d="M8 12.6c2.4-.7 5.2-.4 7.3.9"/><path d="M8.6 15.6c1.8-.5 3.8-.3 5.4.7"/></svg>`,
   sair:    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>`,
 };
 
@@ -291,6 +292,14 @@ function mnMontar() {
       sub: "Ministrante e back dos cultos", id: "mnEscala",
       aoTocar: () => { mnFechar(); location.href = "escala.html"; },
     }),
+    //  A playlist no Spotify grava na conta de quem está logado no
+    //  Spotify; a linha só aparece para a equipe (mesma regra da
+    //  "Nova música").
+    mnLinha({
+      ico: MN_ICO.spotify, nome: "Playlist no Spotify",
+      sub: "Louvores INVB na sua conta", id: "mnSpotify",
+      aoTocar: () => { mnFechar(); location.href = "spotify.html"; },
+    }),
     mnLinha({
       ico: MN_ICO.baixar, nome: "Baixar cifras", sub: "—", id: "mnBaixar",
       // a gaveta fica aberta: é aqui que a faixa de progresso corre
@@ -430,6 +439,7 @@ function mnSincronizar() {
   // ── permissões ──
   mnMostrar("mnNova",   mnVisivel("btnNovaMusica"));
   mnMostrar("mnEscala", document.body.dataset.pagina !== "escala");
+  mnMostrar("mnSpotify", mnVisivel("btnNovaMusica"));
   mnMostrar("mnEntrar", mnVisivel("btnLoginShow"));
   mnMostrar("mnSair",   mnVisivel("btnLogout"));
 

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Playlist no Spotify — Tom Louvores INVB</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsivo-global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A0A0B">
+  <style>
+    .sp-wrap { max-width: 760px; margin: 0 auto; padding: 8px 20px 60px; }
+    .sp-card {
+      background: #111113; border: 1px solid var(--line); border-radius: 18px;
+      padding: 20px 22px; margin: 0 0 16px;
+    }
+    .sp-card h2 {
+      margin: 0 0 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
+    }
+    .sp-txt { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--paper); }
+    .sp-txt b { color: #fff; }
+    .sp-dim { color: var(--gray2); font-weight: 500; }
+    .sp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-size: 15px; text-decoration: none; }
+    .sp-btn-sec { min-height: 40px; }
+    .sp-btn-mini { min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; }
+    .sp-link { background: none; border: 0; padding: 0; color: var(--gold); font: 600 13.5px var(--font-ui); text-decoration: underline; cursor: pointer; }
+    .sp-aviso { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; font-size: 14px; background: rgba(var(--gold-rgb), .1); border: 1px solid rgba(var(--gold-rgb), .35); color: var(--paper); }
+    .sp-aviso.erro { background: rgba(255, 138, 122, .08); border-color: rgba(255, 138, 122, .35); color: #ff8a7a; }
+    .sp-resumo { font-size: 15px; color: var(--paper); margin: 0 0 14px; }
+    .sp-num { font-weight: 800; color: #fff; }
+    .sp-num.sp-novo { color: var(--gold); }
+    .sp-novo-item { padding: 12px 0; border-top: 1px solid var(--fio); }
+    .sp-novo-item:first-child { border-top: 0; padding-top: 0; }
+    .sp-novo-nome { font-size: 15px; margin-bottom: 8px; }
+    .sp-opcao { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 14px; cursor: pointer; }
+    .sp-opcao input { margin-top: 3px; accent-color: var(--gold); }
+    .sp-novo-acoes { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+    .sp-erro { color: #ff8a7a; font-size: 13.5px; }
+    .sp-lista { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
+    .sp-lista li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--fio); font-size: 14px; }
+    .sp-lista li:first-child { border-top: 0; }
+    .sp-ordem { flex: 0 0 28px; font-family: var(--font-ui); font-size: 11px; font-weight: 700; color: var(--gray2); }
+    .sp-pronto-nome { font-weight: 600; color: var(--paper); }
+    .sp-lista .sp-dim { font-size: 12.5px; }
+    details.sp-det summary { cursor: pointer; font-size: 14px; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
+    .sp-criar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+    .sp-voltar { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); text-decoration: none; font: 600 13px var(--font-ui); margin: 14px 0 0; }
+  </style>
+</head>
+<body class="read-only sp-page">
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <picture>
+        <source media="(min-width: 901px)" srcset="img/logo-novavida.png" />
+        <img src="img/logo2.png" alt="Nova Vida Botafogo" class="logo-img" />
+      </picture>
+      <div class="logo-sep"></div>
+      <span class="logo-sub">Tom<br>Louvores</span>
+    </div>
+    <nav class="nav-pag" aria-label="Seções">
+      <a href="./">Cultos</a>
+      <a href="repertorio.html">Repertório</a>
+      <a href="sugestoes.html">Sugestões</a>
+      <a href="escala.html" class="nav-equipe">Escala</a>
+    </nav>
+    <div class="header-right"></div>
+  </div>
+</header>
+
+<section class="hero-outer">
+  <div class="hero">
+    <div class="hero-txt">
+      <div class="hero-tag">Equipe de louvor</div>
+      <h1 class="hero-h1">Playlist no Spotify</h1>
+      <p class="hero-sub">A "Louvores INVB" com os louvores cantados nos cultos, na sua conta.</p>
+    </div>
+  </div>
+</section>
+
+<main class="sp-wrap">
+  <div class="sp-aviso" id="spAviso" hidden></div>
+
+  <section class="sp-card">
+    <h2>1 · Sua conta</h2>
+    <div id="spConta"><p class="sp-txt sp-dim">Conferindo…</p></div>
+  </section>
+
+  <div id="spPasso2" hidden>
+    <section class="sp-card">
+      <h2>2 · Os louvores</h2>
+      <p class="sp-resumo" id="spResumo">Juntando os louvores dos cultos…</p>
+
+      <div id="spNovosBox" hidden>
+        <p class="sp-txt">Louvores que ainda não têm gravação conferida. Procure, escolha a certa e ela entra na playlist. A escolha fica guardada neste aparelho.</p>
+        <div id="spNovos"></div>
+      </div>
+
+      <details class="sp-det">
+        <summary>Ver as faixas prontas</summary>
+        <ol class="sp-lista" id="spProntos"></ol>
+      </details>
+
+      <div id="spForaBox" hidden>
+        <details class="sp-det">
+          <summary>Fora da playlist</summary>
+          <ul class="sp-lista" id="spFora"></ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="sp-card">
+      <h2>3 · A playlist</h2>
+      <p class="sp-txt">Cria a <b>Louvores INVB</b> na sua conta, privada, só com as faixas prontas, as mais tocadas primeiro. Se ela já existir, as faixas são substituídas pela lista de agora.</p>
+      <div class="sp-criar">
+        <button type="button" class="btn-add sp-btn" id="spCriar">Criar / atualizar a playlist</button>
+      </div>
+      <div id="spResultado" hidden style="margin-top:16px"></div>
+    </section>
+  </div>
+
+  <a class="sp-voltar" href="./">‹ Voltar aos cultos</a>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/spotify-faixas.js"></script>
+<script src="js/spotify-playlist.js"></script>
+</body>
+</html>

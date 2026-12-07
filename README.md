@@ -174,6 +174,16 @@ A aba **Escala** (`escala.html`) é aberta para todo mundo, com ou sem login. No
 - Mudou a escala no Firebase? A aba atualiza sozinha ao voltar para ela (não precisa do `escalaForcar()`, que é só para o ministrante dos cultos).
 - A mesma escala aparece **dentro do cartão de cada culto**, na aba Cultos (`js/culto-equipe.js`): abaixo do ministrante, a linha **Back** com os nomes na ordem BVOCAL 1 a 4 (vaga aberta vira "Vaga" tracejada) e a hora de **chegada** no fim da linha do ministrante. A chegada é fixa por culto, combinada com a equipe (quarta 18:30, domingo de manhã 8:00, domingo à noite 18:00, função `escChegada` no `js/escala.js`); o `horaInicio` do Firebase só vale para outros cultos. Usa a mesma consulta e a mesma cópia no aparelho da aba Escala; cópia com menos de uma hora dispensa a consulta. Culto passado só mostra o back se ainda estiver na cópia.
 
+## 🎧 Playlist no Spotify
+
+`spotify.html` (linha "Playlist no Spotify" do menu ☰, só para a equipe) cria a playlist **Louvores INVB** na conta do Spotify de quem está usando, com os louvores cantados nos cultos.
+
+- O login é o oficial do Spotify (OAuth com PKCE): o site não vê senha e não guarda segredo nenhum; só o Client ID público do app, em `js/spotify-playlist.js`. O token fica no `localStorage` do aparelho e é renovado sozinho.
+- Os louvores vêm dos cultos do Supabase (medley separado por " / ", sem repetir), em ordem de mais tocado.
+- `js/spotify-faixas.js` tem a gravação conferida de cada louvor (nome no culto → faixa, cantor e URI), os apelidos (variações de nome) e os que ficam de fora com o motivo (Escudo e Pai Nosso restritos pela gravadora, Sai da Tua Tenda não existe no Spotify). Louvor novo, sem gravação conferida, é procurado na hora pelo nome e pelo cantor do índice de cifras, e só entra depois de aprovado na página; a aprovação fica no aparelho (`tl_spotify_extras_v1`).
+- "Criar / atualizar": acha a "Louvores INVB" da conta (ou cria, privada) e substitui todas as faixas pela lista de agora (PUT nas 100 primeiras, POST no resto). Nada de gerador automático do Spotify: só entra o que está conferido.
+- Para liberar outro aparelho/conta basta entrar no Spotify naquele aparelho. A URL de retorno registrada no app do Spotify é `https://louvores.invbotafogo.com.br/spotify.html`.
+
 ## 💡 Sugestões de louvores
 
 A aba **Sugestões** (`sugestoes.html`) deixa qualquer pessoa sugerir um louvor: nome, quem sugeriu e o link (YouTube, Spotify, Deezer…). A sugestão entra **em análise**; com login, a equipe **aprova** ou **recusa**. Quem não está logado vê as aprovadas e quantas estão esperando; com login, a aba mostra o número de sugestões esperando em qualquer página.
