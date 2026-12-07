@@ -135,6 +135,15 @@
     border:1px solid var(--black5,#2a2a2e);background:var(--black,#0a0a0a);color:var(--white,#fff);font:500 16px var(--font-ui,inherit)}
   .cr-nome input:focus,.cr-busca:focus{outline:none;border-color:var(--gold,#f2c14e)}
   .cr-nome button{padding:0 16px;border-radius:10px;border:0;background:var(--gold,#f2c14e);color:#111;font:700 13.5px var(--font-ui,inherit);cursor:pointer}
+  .cr-volume{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .cr-volume-rot{flex:0 0 auto;font:700 10.5px var(--font-ui,inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--gray2,#8a8a90);margin-right:2px}
+  .cr-vol{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 10px;border-radius:999px;
+    border:1px solid rgba(var(--gold-rgb,242,193,78),.45);background:rgba(var(--gold-rgb,242,193,78),.08);color:var(--gold,#f2c14e);
+    font:700 13px var(--font-ui,inherit);cursor:pointer;white-space:nowrap;transition:background .15s}
+  .cr-vol:active{background:rgba(var(--gold-rgb,242,193,78),.2)}
+  .cr-vol.enviada{background:rgba(95,211,138,.14);border-color:rgba(95,211,138,.5);color:#5fd38a}
+  .cr-vol.enviada::after{content:" \u2713";font-weight:700}
+  .cr-bloqueado .cr-volume{opacity:.4;pointer-events:none}
   .cr-musica{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;
     padding:10px 10px 10px 12px;border-radius:10px;border:1px solid rgba(var(--gold-rgb,242,193,78),.4);
     background:rgba(var(--gold-rgb,242,193,78),.08)}
@@ -401,6 +410,20 @@
       setTimeout(() => i.focus(), 60);
     }
 
+    //  Meu volume: um toque manda o pedido no chat, para a mesa de som
+    //  (que acompanha o chat) ouvir sem a pessoa largar o instrumento.
+    const vol = novo("div", "cr-volume");
+    vol.append(novo("span", "cr-volume-rot", "Meu volume"));
+    [["mais", "\u{1F50A} Aumentar", "\u{1F50A} Aumenta o meu volume, por favor"],
+     ["menos", "\u{1F509} Abaixar", "\u{1F509} Abaixa o meu volume, por favor"]].forEach(([k, rot, msg]) => {
+      const b = novo("button", "cr-vol cr-vol-" + k, rot);
+      b.type = "button";
+      b.title = msg;
+      b.addEventListener("click", () => enviar(msg, b));
+      vol.append(b);
+    });
+    fixo.append(vol);
+
     if (trocando) {
       const b = novo("input", "cr-busca");
       b.type = "search"; b.placeholder = "Buscar música ou cantor…";
@@ -590,7 +613,7 @@
     if (r === "ok") {
       status("Mensagem enviada no chat ✓", "ok");
       painel.querySelectorAll(".enviada").forEach(x => x.classList.remove("enviada"));
-      if (botao && botao.classList.contains("cr-lin") || botao && botao.classList.contains("cr-sec")) {
+      if (botao && (botao.classList.contains("cr-lin") || botao.classList.contains("cr-sec") || botao.classList.contains("cr-vol"))) {
         botao.classList.add("enviada");
         setTimeout(() => botao.classList.remove("enviada"), 6000);
       }
