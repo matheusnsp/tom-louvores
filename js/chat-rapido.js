@@ -100,6 +100,9 @@
     };
   }
 
+  const ICO_VOL_MAIS = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9.5 9.5 0 0 1 0 13"/></svg>`;
+  const ICO_VOL_MENOS = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
+
   // ── estilo ──
   //  O cartão da música é grade, não flex: no Safari do iPad o
   //  texto do flex com reticências chegava a sumir.
@@ -135,14 +138,19 @@
     border:1px solid var(--black5,#2a2a2e);background:var(--black,#0a0a0a);color:var(--white,#fff);font:500 16px var(--font-ui,inherit)}
   .cr-nome input:focus,.cr-busca:focus{outline:none;border-color:var(--gold,#f2c14e)}
   .cr-nome button{padding:0 16px;border-radius:10px;border:0;background:var(--gold,#f2c14e);color:#111;font:700 13.5px var(--font-ui,inherit);cursor:pointer}
-  .cr-volume{display:flex;align-items:center;gap:8px;margin:0 0 10px}
-  .cr-volume-rot{flex:0 0 auto;font:700 10.5px var(--font-ui,inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--gray2,#8a8a90);margin-right:2px}
-  .cr-vol{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 10px;border-radius:999px;
-    border:1px solid rgba(var(--gold-rgb,242,193,78),.45);background:rgba(var(--gold-rgb,242,193,78),.08);color:var(--gold,#f2c14e);
-    font:700 13px var(--font-ui,inherit);cursor:pointer;white-space:nowrap;transition:background .15s}
-  .cr-vol:active{background:rgba(var(--gold-rgb,242,193,78),.2)}
-  .cr-vol.enviada{background:rgba(95,211,138,.14);border-color:rgba(95,211,138,.5);color:#5fd38a}
-  .cr-vol.enviada::after{content:" \u2713";font-weight:700}
+  .cr-volume{margin:0 0 10px;padding:10px 12px 12px;border-radius:12px;
+    border:1px solid var(--fio,rgba(255,255,255,.1));background:rgba(255,255,255,.03)}
+  .cr-volume-rot{display:block;margin:0 0 8px 2px;font:700 10.5px var(--font-ui,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--gray2,#8a8a90)}
+  .cr-volume-par{display:flex;border:1px solid rgba(var(--gold-rgb,242,193,78),.45);border-radius:999px;overflow:hidden;
+    background:rgba(var(--gold-rgb,242,193,78),.06)}
+  .cr-vol{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:6px 10px;
+    border:0;background:none;color:var(--gold,#f2c14e);font:700 13.5px var(--font-ui,inherit);letter-spacing:.01em;cursor:pointer;
+    white-space:nowrap;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+  .cr-vol + .cr-vol{border-left:1px solid rgba(var(--gold-rgb,242,193,78),.35)}
+  .cr-vol svg{flex:0 0 auto}
+  .cr-vol:active{background:rgba(var(--gold-rgb,242,193,78),.22)}
+  .cr-vol.enviada{background:rgba(95,211,138,.16);color:#5fd38a}
+  .cr-vol.enviada span::after{content:" \u2713";font-weight:700}
   .cr-bloqueado .cr-volume{opacity:.4;pointer-events:none}
   .cr-musica{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;
     padding:10px 10px 10px 12px;border-radius:10px;border:1px solid rgba(var(--gold-rgb,242,193,78),.4);
@@ -414,14 +422,17 @@
     //  (que acompanha o chat) ouvir sem a pessoa largar o instrumento.
     const vol = novo("div", "cr-volume");
     vol.append(novo("span", "cr-volume-rot", "Meu volume"));
-    [["mais", "\u{1F50A} Aumentar", "\u{1F50A} Aumenta o meu volume, por favor"],
-     ["menos", "\u{1F509} Abaixar", "\u{1F509} Abaixa o meu volume, por favor"]].forEach(([k, rot, msg]) => {
-      const b = novo("button", "cr-vol cr-vol-" + k, rot);
+    const par = novo("div", "cr-volume-par");
+    [["mais", "Aumentar", ICO_VOL_MAIS, "\u{1F50A} Aumenta o meu volume, por favor"],
+     ["menos", "Abaixar", ICO_VOL_MENOS, "\u{1F509} Abaixa o meu volume, por favor"]].forEach(([k, rot, ico, msg]) => {
+      const b = novo("button", "cr-vol cr-vol-" + k);
       b.type = "button";
       b.title = msg;
+      b.innerHTML = ico + `<span>${rot}</span>`;
       b.addEventListener("click", () => enviar(msg, b));
-      vol.append(b);
+      par.append(b);
     });
+    vol.append(par);
     fixo.append(vol);
 
     if (trocando) {
