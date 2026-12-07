@@ -18,7 +18,7 @@
 //  a nova e o código, o velho.
 // ============================================================
 
-const CACHE = "tom-louvores-v167";
+const CACHE = "tom-louvores-v168";
 
 const APP = [
   "./js/tons-mobile.js",

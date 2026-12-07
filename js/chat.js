@@ -162,10 +162,39 @@ function chatAbrir() {
   document.getElementById("lyraChat")?.classList.add("on");
 }
 
+// ── teclado do celular ──────────────────────────────────────
+//  No iPhone e no iPad o teclado sobe por cima da página sem mexer
+//  no tamanho dela: o painel continuava com a altura inteira e o
+//  campo de escrever do chat, lá embaixo, ficava atrás do teclado.
+//  A área visível de verdade é o visualViewport. Com o teclado
+//  aberto, o painel passa a ter exatamente a altura e a posição
+//  dela; o chat, que ocupa o painel todo, encolhe junto e o campo
+//  sobe para cima do teclado. Fechou o teclado, volta ao normal.
+function peAjustarTeclado(vv) {
+  const p = document.getElementById("pePainel");
+  if (!p) return;
+  vv = vv || window.visualViewport;
+  const semTeclado = !vv || !p.classList.contains("on")
+    || window.innerHeight - vv.height < 80;   // folga: barras do navegador
+  if (semTeclado) {
+    p.style.top = ""; p.style.height = ""; p.style.bottom = ""; p.style.paddingBottom = "";
+    return;
+  }
+  p.style.top = vv.offsetTop + "px";
+  p.style.height = vv.height + "px";
+  p.style.bottom = "auto";
+  p.style.paddingBottom = "0";   // a área segura de baixo está sob o teclado
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", () => peAjustarTeclado());
+  window.visualViewport.addEventListener("scroll", () => peAjustarTeclado());
+}
+
 function peFechar() {
   if (!peAberto()) return;
   document.getElementById("pePainel").classList.remove("on");
   document.body.classList.remove("painel-aberto");
+  peAjustarTeclado();
   document.getElementById("lyraChat")?.classList.remove("on");
   //  Com o painel fechado, o chat sai da página. O NVB Chat passou
   //  a mandar notificação própria de cada mensagem; vivo por trás,
