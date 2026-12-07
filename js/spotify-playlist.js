@@ -11,7 +11,8 @@
 //    3. para cada um usa a gravação já conferida (spotify-faixas.js);
 //       louvor novo é procurado na hora pelo nome e cantor, e fica
 //       numa lista para a pessoa aprovar antes de entrar;
-//    4. cria a playlist "Louvores INVB" na conta (ou atualiza a que
+//    4. cria a playlist "Louvores INVB" na conta (endpoints da API
+//       de fevereiro de 2026: POST /me/playlists e /playlists/{id}/items) (ou atualiza a que
 //       já existe), com exatamente essas faixas, as mais tocadas
 //       primeiro. Nada de gerador do Spotify inventando música.
 //
@@ -106,7 +107,12 @@
     if (!r.ok) {
       let msg = "";
       try { msg = (await r.json()).error?.message || ""; } catch { /* sem corpo */ }
-      throw new Error(`Spotify respondeu ${r.status}${msg ? ": " + msg : ""}`);
+      const onde = `${(opcoes.method || "GET")} ${caminho.split("?")[0]}`;
+      if (r.status === 403) {
+        throw new Error(`o Spotify recusou (403) em ${onde}${msg ? ": " + msg : ""}. ` +
+          "Em app no modo Development, a conta que entrou precisa estar na lista de usuários do app (painel do Spotify → User Management) e o dono do app precisa ter Premium.");
+      }
+      throw new Error(`Spotify respondeu ${r.status} em ${onde}${msg ? ": " + msg : ""}`);
     }
     return r.status === 204 ? null : r.json();
   }
@@ -177,10 +183,11 @@
   // ── procurar louvor novo ────────────────────────────────────
   async function procurar(l) {
     const q = l.artista ? `track:"${l.nome}" artist:"${l.artista}"` : `track:"${l.nome}"`;
-    let d = await api(`/search?type=track&limit=5&market=from_token&q=${encodeURIComponent(q)}`);
+    //  sem "market": com token de usuário o país da conta vale; limite máximo agora é 10
+    let d = await api(`/search?type=track&limit=5&q=${encodeURIComponent(q)}`);
     let itens = d?.tracks?.items || [];
     if (!itens.length && l.artista) {
-      d = await api(`/search?type=track&limit=5&market=from_token&q=${encodeURIComponent(l.nome + " " + l.artista)}`);
+      d = await api(`/search?type=track&limit=5&q=${encodeURIComponent(l.nome + " " + l.artista)}`);
       itens = d?.tracks?.items || [];
     }
     return itens.map(t => ({ uri: t.uri, faixa: t.name, artista: t.artists.map(a => a.name).join(", "), album: t.album?.name || "" }));
@@ -199,7 +206,9 @@
       if (achada) return achada;
       url = d.next ? d.next.replace("https://api.spotify.com/v1", "") : null;
     }
-    return api(`/users/${encodeURIComponent(me.id)}/playlists`, {
+    //  desde fevereiro de 2026 a criação é em /me/playlists
+    //  (POST /users/{id}/playlists foi removido)
+    return api("/me/playlists", {
       method: "POST",
       body: JSON.stringify({ name: NOME_PLAYLIST, public: true, description: "Louvores cantados nos cultos da Igreja Nova Vida Botafogo · montada pelo Tom Louvores" }),
     });
@@ -211,8 +220,9 @@
     const blocos = [];
     for (let i = 0; i < uris.length; i += 100) blocos.push(uris.slice(i, i + 100));
     //  o primeiro bloco substitui tudo; os outros entram no fim
-    await api(`/playlists/${p.id}/tracks`, { method: "PUT", body: JSON.stringify({ uris: blocos[0] || [] }) });
-    for (const b of blocos.slice(1)) await api(`/playlists/${p.id}/tracks`, { method: "POST", body: JSON.stringify({ uris: b }) });
+    //  (/items é o nome desde fevereiro de 2026; /tracks foi removido)
+    await api(`/playlists/${p.id}/items`, { method: "PUT", body: JSON.stringify({ uris: blocos[0] || [] }) });
+    for (const b of blocos.slice(1)) await api(`/playlists/${p.id}/items`, { method: "POST", body: JSON.stringify({ uris: b }) });
     const data = new Date().toLocaleDateString("pt-BR");
     try {
       await api(`/playlists/${p.id}`, { method: "PUT", body: JSON.stringify({ description: `Louvores cantados nos cultos da Igreja Nova Vida Botafogo · ${uris.length} faixas · atualizada em ${data} pelo Tom Louvores` }) });
