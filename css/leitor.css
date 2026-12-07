@@ -480,3 +480,27 @@ html.app-instalado #lyraTelaBtn { display: none !important; }
   #lyraBox .lyra-hd #lyraSeg button span { display: inline; }
   #lyraBox .lyra-cab { display: none; }
 }
+
+/* ── celular: cabeçalho do leitor em grupos ──────────────────────
+   Eram seis bolinhas soltas espalhadas pela largura. Agora são
+   grupos: Cifra/Letra à esquerda; as setas numa pílula só; o raio
+   (chat rápido) e o chat noutra; o × sozinho à direita. */
+@media (max-width: 739px) {
+  #lyraBox .lyra-hd-acoes { justify-content: flex-start; gap: 10px; }
+  #lyraBox .lyra-hd #lyraFechar { margin-left: auto; }
+  /* setas: uma pílula de duas metades */
+  #lyraBox .lyra-hd #lyraAnt { border-radius: 999px 0 0 999px; padding-left: 8px; }
+  #lyraBox .lyra-hd #lyraProx { border-radius: 0 999px 999px 0; margin-left: -10px; border-left: 0; padding-right: 8px; }
+  /* raio + chat: idem, só quando os dois existem */
+  #lyraBox .lyra-hd #lyraMsgs:has(+ #lyraChat) { border-radius: 999px 0 0 999px; padding-left: 8px; }
+  #lyraBox .lyra-hd #lyraMsgs + #lyraChat { border-radius: 0 999px 999px 0; margin-left: -10px; border-left: 0; padding-right: 8px; }
+  /* o raio aceso não pode perder o canto reto do par */
+  #lyraBox .lyra-hd #lyraMsgs.on:has(+ #lyraChat) { border-radius: 999px 0 0 999px; }
+}
+@media (max-width: 739px) {
+  /* seta desativada (primeira/última música): apaga só o ícone, a pílula
+     continua inteira */
+  #lyraBox .lyra-hd #lyraAnt:disabled, #lyraBox .lyra-hd #lyraProx:disabled {
+    opacity: 1; color: var(--gray2); background: rgba(255, 255, 255, .05); border-color: var(--fio);
+  }
+}
