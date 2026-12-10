@@ -238,19 +238,12 @@
      "+ Adicionar". O :has olha se sobrou a mensagem de vazio. */
   body.read-only .culto-secao:has(.culto-empty){display:none}
 
-  /* ── louvores do culto: aproveitar a largura ───────────────
-     Com um culto por vez na tela, cada louvor ocupava uma linha
-     inteira e sobrava metade da tela vazia. Acima de 820px eles
-     passam a se distribuir em colunas.                         */
-  @media(min-width:820px){
-    .culto-col-bd,
-    .culto-secao-bd{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-      gap:8px;align-content:start;
-    }
-    .culto-empty{grid-column:1/-1}
-  }
+  /* ── louvores do culto: sempre um embaixo do outro ─────────
+     Acima de 820px eles chegaram a se distribuir em colunas para
+     aproveitar a largura, mas a ordem ficava confusa (o segundo
+     louvor aparecia à direita do primeiro, não embaixo). Agora é
+     uma coluna só em qualquer tela, como na página Escala: a
+     ordem que se lê é a ordem do culto.                        */
 
 /* ── botão do menu (☰) — do menu.js ── */
   /* em tela larga o botão do menu não existe */

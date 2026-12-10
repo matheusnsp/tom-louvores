@@ -187,6 +187,10 @@ A aba **Escala** (`escala.html`) é aberta para todo mundo, com ou sem login. No
 - A playlist tem id fixo (`PLAYLIST_ID` no `spotify-conta.js`, https://open.spotify.com/playlist/1wcUW45dKHJZ7kT1uWKe3l); se for apagada, "Criar / atualizar" procura pelo nome e cria outra. O site da igreja (invbotafogo.com.br/links) tem o botão "Louvores no Spotify" apontando para ela.
 - Para liberar outro aparelho/conta basta entrar no Spotify naquele aparelho. A URL de retorno registrada no app do Spotify é `https://louvores.invbotafogo.com.br/spotify.html`.
 
+## 📐 Louvores do culto em uma coluna só
+
+Dentro do cartão do culto, os louvores ficam sempre um embaixo do outro, em qualquer tela (celular, iPad, computador ou TV), como na página Escala. Até a v173 acima de 820px eles se distribuíam em colunas (`css/header.css`), e a ordem se perdia: o segundo louvor aparecia ao lado do primeiro, não embaixo. A regra foi removida.
+
 ## 💡 Sugestões de louvores
 
 A aba **Sugestões** (`sugestoes.html`) deixa qualquer pessoa sugerir um louvor: nome, quem sugeriu e o link (YouTube, Spotify, Deezer…). A sugestão entra **em análise**; com login, a equipe **aprova** ou **recusa**. Quem não está logado vê as aprovadas e quantas estão esperando; com login, a aba mostra o número de sugestões esperando em qualquer página.
