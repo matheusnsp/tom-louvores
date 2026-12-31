@@ -187,17 +187,27 @@ A aba **Escala** (`escala.html`) é aberta para todo mundo, com ou sem login. No
 - A playlist tem id fixo (`PLAYLIST_ID` no `spotify-conta.js`, https://open.spotify.com/playlist/1wcUW45dKHJZ7kT1uWKe3l); se for apagada, "Criar / atualizar" procura pelo nome e cria outra. O site da igreja (invbotafogo.com.br/links) tem o botão "Louvores no Spotify" apontando para ela.
 - Para liberar outro aparelho/conta basta entrar no Spotify naquele aparelho. A URL de retorno registrada no app do Spotify é `https://louvores.invbotafogo.com.br/spotify.html`.
 
-## 🧩 Blocos do culto: Pós-palavra, Ceia e Ofertório
+## 🧩 Blocos do culto com o nome que a equipe der
 
-Os blocos extras do cartão do culto não aparecem sozinhos. A equipe toca em
-**+ Adicionar bloco**, escolhe Pós-palavra, Ceia ou Ofertório, e o bloco
-abre já com o modal de adicionar louvor nele. Um bloco vazio tem um **×**
-no rótulo para tirá-lo do cartão; com louvor dentro, o × some.
+Os blocos extras do cartão do culto não aparecem sozinhos, nem a Ceia do
+primeiro domingo. A equipe toca em **+ Adicionar bloco** e escolhe um dos
+prontos (Pós-palavra, Ceia, Ofertório) ou escreve o nome que quiser
+("Oração", "Batismo", "Apresentação de crianças"…). O bloco abre só
+naquele culto, já com o modal de adicionar louvor nele. Um bloco vazio tem
+um **×** no rótulo para tirá-lo; com louvor dentro, o × some.
 
-- A Ceia do primeiro domingo do mês continua abrindo pela regra, sem ×.
-- Os blocos abertos ficam gravados em `cultos.louvores.secoes`
-  (lista com `pos`, `ceia`, `ofertorio`). Um bloco que tem louvor também
-  entra nessa lista ao salvar, para não sumir quando o último louvor sair.
+- Os blocos ficam em `cultos.louvores.secoes` como `[{ id, nome }]`, na
+  ordem em que foram abertos. Os prontos têm id `pos`, `ceia` e
+  `ofertorio`; os escritos à mão têm id `b` + carimbo de tempo. A lista
+  antiga só com os ids ainda carrega.
+- O louvor guarda o bloco em `bloco: <id>`; nos prontos, as marcas
+  antigas (`pos`, `ceia`, `ofertorio`) continuam sendo gravadas junto.
+  Um bloco que tem louvor entra na lista ao salvar, para não sumir quando
+  o último louvor sair.
+- Nome repetido no mesmo culto não abre outro bloco; "ofertório" escrito
+  à mão vira o bloco pronto. Arrastar um louvor para o bloco de outro culto
+  abre o bloco lá com o mesmo nome. O texto de compartilhar e a fila do
+  Lyra seguem a ordem dos blocos.
 - Para quem só visualiza, bloco vazio continua escondido.
 
 ## 📐 Louvores do culto em uma coluna só

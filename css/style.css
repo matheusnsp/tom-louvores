@@ -934,6 +934,20 @@
      font-weight:600;letter-spacing:0;cursor:pointer;transition:all 0.2s;
    }
    .culto-bloco-opcao:hover{border-color:var(--gold);color:var(--gold)}
+   /* nome livre do bloco */
+   .culto-bloco-form{flex:1 1 100%;display:flex;gap:8px}
+   .culto-bloco-form input{
+     flex:1;min-width:0;padding:9px 14px;
+     background:rgba(255,255,255,0.04);border:1px solid var(--line);
+     border-radius:var(--pill);color:var(--white,#fff);
+     font-family:var(--font-ui);font-size:14px;outline:none;
+   }
+   .culto-bloco-form input:focus{border-color:var(--gold)}
+   .culto-bloco-form button{
+     padding:9px 16px;background:var(--gold);border:1px solid var(--gold);
+     border-radius:var(--pill);color:#000;font-family:var(--font-ui);
+     font-size:13px;font-weight:700;letter-spacing:0;cursor:pointer;
+   }
    body.read-only .culto-blocos{display:none}
    
    /* rodapé: "atualizado há X" + copiar */

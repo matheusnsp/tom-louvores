@@ -34,9 +34,7 @@
     if (c.classList.contains("culto-col-bd")) return "principal";
     const sec = c.closest(".culto-secao");
     if (!sec) return "principal";
-    if (sec.classList.contains("culto-secao-pos"))  return "pos";
-    if (sec.classList.contains("culto-secao-ceia")) return "ceia";
-    return "ofertorio";
+    return sec.dataset.secao || "ofertorio";
   }
 
   function containers() {
@@ -197,8 +195,12 @@
     const copiaPara = JSON.stringify(para.louvores);
 
     const [louvor] = de.louvores.splice(origem.idx, 1);
-    delete louvor.ofertorio; delete louvor.pos; delete louvor.ceia;
-    if (destino.secao !== "principal") louvor[destino.secao] = true;
+    porNoBloco(louvor, destino.secao);
+    // levado para um bloco de outro culto: o bloco tem de existir lá
+    // com o mesmo nome
+    if (!mesmoCulto && destino.secao !== "principal" && !secoesDoCulto(para).some(b => b.id === destino.secao)) {
+      para.secoes = [...secoesDoCulto(para), { id: destino.secao, nome: nomeDaSecao(de, destino.secao) }];
+    }
 
     // o índice do "próximo" pode ter andado depois do splice
     let pos = para.louvores.length;

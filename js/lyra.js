@@ -1225,12 +1225,12 @@ function lyraMontarNav(m, ctxCulto) {
     // A fila segue a ordem da TELA, não a ordem em que os louvores
     // foram cadastrados. Sem isso, um louvor da Ceia adicionado
     // antes dos outros abria como se fosse o primeiro do culto.
-    const ORDEM = { principal: 0, pos: 1, ceia: 2, ofertorio: 3 };
-    const secao = l => (typeof secaoDoLouvor === "function" ? secaoDoLouvor(l) : "principal");
+    const dadosCulto = cultos[ctxCulto.tipo];
+    const ordem = l => (typeof ordemDaSecao === "function" ? ordemDaSecao(dadosCulto, secaoDoLouvor(l)) : 0);
 
     const ordenados = louvores
       .map((l, i) => ({ l, i }))
-      .sort((a, b) => (ORDEM[secao(a.l)] ?? 0) - (ORDEM[secao(b.l)] ?? 0) || a.i - b.i);
+      .sort((a, b) => ordem(a.l) - ordem(b.l) || a.i - b.i);
 
     return {
       //  culto: de qual culto e de qual louvor cada item veio — é
