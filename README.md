@@ -214,6 +214,14 @@ um **×** no rótulo para tirá-lo; com louvor dentro, o × some.
   culto inteiro: o bloco só marca o momento.
 - Para quem só visualiza, bloco vazio continua escondido.
 
+## 📅 A tela abre no próximo culto, mesmo que ele chegue depois
+
+A página se desenha primeiro com a cópia local e só depois com o banco.
+Se o banco traz um culto eventual antes do próximo fixo (Culto da Virada
+em 31/12 com a tela já em 03/01), ou se a equipe acaba de criar um, a
+tela vai para ele. Isso só acontece enquanto a pessoa não escolheu um
+dia no calendário ou nas setas, e nunca sai de um culto em andamento.
+
 ## 📐 Louvores do culto em uma coluna só
 
 Dentro do cartão do culto, os louvores ficam sempre um embaixo do outro, em qualquer tela (celular, iPad, computador ou TV), como na página Escala. Até a v173 acima de 820px eles se distribuíam em colunas (`css/header.css`), e a ordem se perdia: o segundo louvor aparecia ao lado do primeiro, não embaixo. A regra foi removida.

@@ -204,6 +204,20 @@ function calGarantirPadroes() {
   if (!calMes) calMes = calPrimeiroDoMes(calData(calDiaSel));
 }
 
+// Enquanto a pessoa não escolheu um dia, a tela mostra o próximo
+// culto — e continua mostrando quando ele muda: o banco chega depois
+// do primeiro desenho e traz um culto eventual antes do domingo
+// (Culto da Virada em 31/12 com a tela já em 03/01), ou a equipe
+// acaba de criar um. Só não sai de um culto em andamento.
+function calSeguirProximo() {
+  if (calEscolhido || calFormAberto) return false;
+  const p = calProximo();
+  if (!p || !calDiaSel || p.data === calDiaSel) return false;
+  if (calOcorrenciasDoDia(calDiaSel).some(o => calEmAndamento(o))) return false;
+  calIrParaProximo();
+  return true;
+}
+
 // ============================================================
 //  ESTILO
 //  Injetado aqui para o calendário não depender de edição no
@@ -829,6 +843,7 @@ function calAjustarGrade() {
 const calRenderCultosOriginal = renderCultos;
 renderCultos = function () {
   calGarantirPadroes();
+  calSeguirProximo();          // o banco pode ter trazido um culto antes
   calRenderCultosOriginal();   // colunas dos cultos do dia
   calMontarBarra();
   calAtualizarBarra();
@@ -856,11 +871,7 @@ setInterval(() => {
   if (calEscolhido) return;
 
   if (p.data !== calDiaSel) {
-    const aindaFaz = calOcorrenciasDoDia(calDiaSel).some(
-      o => o.quando.getTime() + CAL_JANELA_H * 3600e3 >= Date.now()
-    );
-    if (aindaFaz) { if (calAberto()) calRender(); return; }
-    calIrParaProximo();
+    if (!calSeguirProximo()) { if (calAberto()) calRender(); return; }
     renderCultos();
   } else if (calAberto()) {
     calRender();   // só atualiza os selos "agora"/"próximo"
