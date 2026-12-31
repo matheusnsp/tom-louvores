@@ -210,7 +210,8 @@ um **×** no rótulo para tirá-lo; com louvor dentro, o × some.
   Lyra seguem a ordem dos blocos.
 - As setas ▲▼ no rótulo trocam o bloco de lugar; a ordem da tela é a
   ordem do culto e é a que vai no texto de compartilhar (Pré-palavra
-  antes de Pós-palavra, por exemplo).
+  antes de Pós-palavra, por exemplo). No texto, a numeração segue pelo
+  culto inteiro: o bloco só marca o momento.
 - Para quem só visualiza, bloco vazio continua escondido.
 
 ## 📐 Louvores do culto em uma coluna só

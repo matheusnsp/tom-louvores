@@ -1347,12 +1347,14 @@ function textoCultoParaCopiar(oc, dados) {
   const linhas = [`*${oc.dia} — ${dataStr}*`];
   if (dados.ministrante) linhas.push(`Ministrante: ${dados.ministrante}`);
   linhas.push("");
-  principais.forEach((l, i) => linhas.push(`${i + 1}. ${linhaMusica(l)}`));
+  // a numeração segue pelo culto inteiro: o bloco só diz o momento
+  let n = 0;
+  principais.forEach(l => linhas.push(`${++n}. ${linhaMusica(l)}`));
   secoesDoCulto(dados).forEach(b => {
     const doBloco = louvores.filter(l => secaoDoLouvor(l) === b.id);
     if (!doBloco.length) return;
     linhas.push("", `${b.nome}:`);
-    doBloco.forEach(l => linhas.push(`- ${linhaMusica(l)}`));
+    doBloco.forEach(l => linhas.push(`${++n}. ${linhaMusica(l)}`));
   });
   linhas.push("", "Cifras e tons: https://louvores.invbotafogo.com.br");
   return linhas.join("\n");
