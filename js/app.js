@@ -1557,17 +1557,29 @@ function renderCultos() {
     // (ou quando já há louvor neles); cada um tem o nome que a
     // equipe deu
     const blocos = secoesDoCulto(dados);
-    const blocosHTML = blocos.map(b => {
+    const seta = d => d < 0
+      ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>`
+      : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+    const blocosHTML = blocos.map((b, k) => {
       const itens = porBloco[b.id] || [];
       const corpo = itens.length
         ? itens.map(x => louvorRowHTML(chave, x.l, x.i)).join("")
         : `<div class="culto-empty">Nenhum louvor em ${esc(b.nome)}.</div>`;
+      // setas trocam o bloco de lugar: a ordem da tela é a ordem do
+      // culto, e é a que vai no texto de compartilhar
+      const ordem = blocos.length > 1 ? `
+          <span class="culto-secao-ordem">
+            <button title="Subir" aria-label="Subir o bloco ${esc(b.nome)}" ${k === 0 ? "disabled" : ""}
+              onclick="moverBloco('${chave}','${b.id}',-1)">${seta(-1)}</button>
+            <button title="Descer" aria-label="Descer o bloco ${esc(b.nome)}" ${k === blocos.length - 1 ? "disabled" : ""}
+              onclick="moverBloco('${chave}','${b.id}',1)">${seta(1)}</button>
+          </span>` : "";
       const podeFechar = itens.length ? "" : `
           <button class="culto-secao-rm" onclick="fecharBloco('${chave}','${b.id}')"
             title="Tirar o bloco ${esc(b.nome)}" aria-label="Tirar o bloco ${esc(b.nome)}">×</button>`;
       return `
       <div class="culto-secao culto-secao-${b.id}" data-secao="${b.id}">
-        <div class="culto-secao-label">${esc(b.nome)}${podeFechar}</div>
+        <div class="culto-secao-label"><span class="culto-secao-nome">${esc(b.nome)}</span>${ordem}${podeFechar}</div>
         <div class="culto-secao-bd">${corpo}</div>
         <button class="culto-add-btn culto-add-secao" onclick="abrirCultoModal('${chave}','${b.id}')">+ Adicionar em ${esc(b.nome)}</button>
       </div>`;
@@ -1735,6 +1747,22 @@ async function abrirBloco(chave, id, nome) {
   dados.secoes = [...lista, { id, nome: SECAO_LABEL[id] || nome }];
   renderCultos();
   abrirCultoModal(chave, id);
+  const ok = await salvarCulto(chave);
+  if (!ok) { dados.secoes = antes; renderCultos(); }
+}
+
+// troca o bloco de lugar com o vizinho (dir = -1 sobe, 1 desce)
+async function moverBloco(chave, id, dir) {
+  if (!isAdmin()) { toast("Faça login para editar.", true); return; }
+  const dados = cultoGarantir(chave);
+  const lista = secoesDoCulto(dados);
+  const i = lista.findIndex(b => b.id === id);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= lista.length) return;
+  const antes = dados.secoes;
+  [lista[i], lista[j]] = [lista[j], lista[i]];
+  dados.secoes = lista;
+  renderCultos();
   const ok = await salvarCulto(chave);
   if (!ok) { dados.secoes = antes; renderCultos(); }
 }

@@ -910,8 +910,18 @@
 
    /* o rótulo do bloco carrega o × que o tira do cartão enquanto vazio */
    .culto-secao-label{display:flex;align-items:center;gap:8px}
+   .culto-secao-nome{flex:1;min-width:0}
+   .culto-secao-ordem{display:flex;gap:4px;flex-shrink:0}
+   .culto-secao-ordem button{
+     width:26px;height:22px;display:flex;align-items:center;justify-content:center;
+     background:transparent;border:1px solid var(--fio);border-radius:6px;
+     color:var(--dim);cursor:pointer;transition:all .15s;
+   }
+   .culto-secao-ordem button:hover:not(:disabled){color:var(--gold);border-color:var(--gold)}
+   .culto-secao-ordem button:disabled{opacity:.25;cursor:default}
+   body.read-only .culto-secao-ordem{display:none}
    .culto-secao-rm{
-     margin-left:auto;width:26px;height:26px;border-radius:50%;
+     width:26px;height:26px;border-radius:50%;
      border:1px solid var(--line);background:transparent;
      color:var(--gray2);font-size:16px;line-height:1;cursor:pointer;
      letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;

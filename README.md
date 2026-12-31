@@ -208,6 +208,9 @@ um **×** no rótulo para tirá-lo; com louvor dentro, o × some.
   à mão vira o bloco pronto. Arrastar um louvor para o bloco de outro culto
   abre o bloco lá com o mesmo nome. O texto de compartilhar e a fila do
   Lyra seguem a ordem dos blocos.
+- As setas ▲▼ no rótulo trocam o bloco de lugar; a ordem da tela é a
+  ordem do culto e é a que vai no texto de compartilhar (Pré-palavra
+  antes de Pós-palavra, por exemplo).
 - Para quem só visualiza, bloco vazio continua escondido.
 
 ## 📐 Louvores do culto em uma coluna só
