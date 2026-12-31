@@ -187,6 +187,19 @@ A aba **Escala** (`escala.html`) é aberta para todo mundo, com ou sem login. No
 - A playlist tem id fixo (`PLAYLIST_ID` no `spotify-conta.js`, https://open.spotify.com/playlist/1wcUW45dKHJZ7kT1uWKe3l); se for apagada, "Criar / atualizar" procura pelo nome e cria outra. O site da igreja (invbotafogo.com.br/links) tem o botão "Louvores no Spotify" apontando para ela.
 - Para liberar outro aparelho/conta basta entrar no Spotify naquele aparelho. A URL de retorno registrada no app do Spotify é `https://louvores.invbotafogo.com.br/spotify.html`.
 
+## 🧩 Blocos do culto: Pós-palavra, Ceia e Ofertório
+
+Os blocos extras do cartão do culto não aparecem sozinhos. A equipe toca em
+**+ Adicionar bloco**, escolhe Pós-palavra, Ceia ou Ofertório, e o bloco
+abre já com o modal de adicionar louvor nele. Um bloco vazio tem um **×**
+no rótulo para tirá-lo do cartão; com louvor dentro, o × some.
+
+- A Ceia do primeiro domingo do mês continua abrindo pela regra, sem ×.
+- Os blocos abertos ficam gravados em `cultos.louvores.secoes`
+  (lista com `pos`, `ceia`, `ofertorio`). Um bloco que tem louvor também
+  entra nessa lista ao salvar, para não sumir quando o último louvor sair.
+- Para quem só visualiza, bloco vazio continua escondido.
+
 ## 📐 Louvores do culto em uma coluna só
 
 Dentro do cartão do culto, os louvores ficam sempre um embaixo do outro, em qualquer tela (celular, iPad, computador ou TV), como na página Escala. Até a v173 acima de 820px eles se distribuíam em colunas (`css/header.css`), e a ordem se perdia: o segundo louvor aparecia ao lado do primeiro, não embaixo. A regra foi removida.

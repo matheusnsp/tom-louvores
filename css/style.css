@@ -907,6 +907,34 @@
    }
    .culto-secao-bd{display:flex;flex-direction:column;gap:8px}
    .culto-add-secao{margin:0}
+
+   /* o rótulo do bloco carrega o × que o tira do cartão enquanto vazio */
+   .culto-secao-label{display:flex;align-items:center;gap:8px}
+   .culto-secao-rm{
+     margin-left:auto;width:26px;height:26px;border-radius:50%;
+     border:1px solid var(--line);background:transparent;
+     color:var(--gray2);font-size:16px;line-height:1;cursor:pointer;
+     letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;
+     transition:all 0.2s;
+   }
+   .culto-secao-rm:hover{border-color:var(--gold);color:var(--gold)}
+   body.read-only .culto-secao-rm{display:none}
+
+   /* "+ Adicionar bloco": abre a escolha entre os blocos que faltam */
+   .culto-blocos{display:flex;flex-direction:column}
+   .culto-blocos-opcoes{
+     display:none;gap:8px;flex-wrap:wrap;margin:-4px 12px 12px;
+   }
+   .culto-blocos.aberto .culto-blocos-opcoes{display:flex}
+   .culto-blocos.aberto .culto-add-bloco{border-style:solid;border-color:var(--gold)}
+   .culto-bloco-opcao{
+     flex:1 1 auto;padding:9px 14px;background:rgba(var(--gold-rgb),0.06);
+     border:1px solid var(--line);border-radius:var(--pill);
+     color:var(--gold-hi);font-family:var(--font-ui);font-size:13px;
+     font-weight:600;letter-spacing:0;cursor:pointer;transition:all 0.2s;
+   }
+   .culto-bloco-opcao:hover{border-color:var(--gold);color:var(--gold)}
+   body.read-only .culto-blocos{display:none}
    
    /* rodapé: "atualizado há X" + copiar */
    .culto-col-meta{

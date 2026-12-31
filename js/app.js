@@ -1201,6 +1201,20 @@ const SECAO_LABEL = {
   ceia:      "Ceia",
 };
 
+// ordem em que os blocos aparecem no cartão do culto
+const SECOES_EXTRAS = ["pos", "ceia", "ofertorio"];
+
+function secoesValidas(lista) {
+  return SECOES_EXTRAS.filter(s => Array.isArray(lista) && lista.includes(s));
+}
+
+// blocos que o culto guarda: os abertos à mão mais os que têm louvor
+function secoesDoCulto(dados) {
+  const abertas = new Set(dados.secoes || []);
+  (dados.louvores || []).forEach(l => abertas.add(secaoDoLouvor(l)));
+  return SECOES_EXTRAS.filter(s => abertas.has(s));
+}
+
 // em qual seção um louvor salvo está (compatível com o formato antigo)
 function secaoDoLouvor(l) {
   if (l.ofertorio) return "ofertorio";
@@ -1257,6 +1271,7 @@ function cultoGarantir(chave) {
     hora: fixo ? null : "19:00",
     cancelado: false,
     louvores: [],
+    secoes: [],
     ministrante: "",
     ministrante_data: null,
     atualizado_em: null,
@@ -1370,13 +1385,14 @@ function montarCultos(rows) {
       ? (() => { try { return JSON.parse(r.louvores); } catch { return []; } })()
       : (r.louvores || []);
     // formato antigo: array de louvores. formato novo: { ministrante, ministrante_data, itens: [...] }
-    let lista = [], ministrante = "", ministranteData = null;
+    let lista = [], ministrante = "", ministranteData = null, secoes = [];
     if (Array.isArray(raw)) {
       lista = raw;
     } else if (raw && typeof raw === "object") {
       lista = Array.isArray(raw.itens) ? raw.itens : [];
       ministrante = raw.ministrante || "";
       ministranteData = raw.ministrante_data || null;
+      secoes = secoesValidas(raw.secoes);
     }
     // linha sem data é de antes da migração: adota a data do
     // último louvor que ela guarda
@@ -1392,6 +1408,7 @@ function montarCultos(rows) {
       hora: r.hora || null,
       cancelado: !!r.cancelado,
       louvores: lista,
+      secoes,
       ministrante,
       ministrante_data: ministranteData,
       atualizado_em: r.atualizado_em || null,
@@ -1434,6 +1451,9 @@ function serializarLouvores(dados) {
     ministrante: dados.ministrante || "",
     ministrante_data: dados.ministrante_data || "",
     itens: dados.louvores || [],
+    // blocos abertos à mão; um bloco que tem louvor também fica
+    // guardado, para não sumir quando o último louvor sair dele
+    secoes: secoesDoCulto(dados),
   };
 }
 
@@ -1501,9 +1521,34 @@ function renderCultos() {
     const balde = { ofertorio, pos: posPalavra, ceia, principal: principais };
     louvores.forEach((l, i) => balde[secaoDoLouvor(l)].push({ l, i }));
 
-    // a Ceia só existe no culto de primeiro domingo — ou quando já
-    // houver louvor guardado nela, para nada sumir da tela
-    const temCeia = ehPrimeiroDomingo(calData(def.data)) || ceia.length > 0;
+    // os blocos extras só aparecem quando a equipe abre cada um
+    // (ou quando já há louvor neles). A Ceia abre sozinha no culto
+    // de primeiro domingo.
+    const abertas = new Set(secoesDoCulto(dados));
+    const ceiaAuto = ehPrimeiroDomingo(calData(def.data));
+    if (ceiaAuto) abertas.add("ceia");
+    const blocoHTML = (secao, corpo, vazio) => {
+      if (!abertas.has(secao)) return "";
+      // só um bloco vazio aberto à mão tem o ×; a Ceia de primeiro
+      // domingo vem pela regra e fica
+      const podeFechar = (!vazio || (secao === "ceia" && ceiaAuto)) ? "" : `
+          <button class="culto-secao-rm" onclick="fecharBloco('${chave}','${secao}')"
+            title="Tirar o bloco ${SECAO_LABEL[secao]}" aria-label="Tirar o bloco ${SECAO_LABEL[secao]}">×</button>`;
+      return `
+      <div class="culto-secao culto-secao-${secao}">
+        <div class="culto-secao-label">${SECAO_LABEL[secao]}${podeFechar}</div>
+        <div class="culto-secao-bd">${corpo}</div>
+        <button class="culto-add-btn culto-add-secao" onclick="abrirCultoModal('${chave}','${secao}')">+ Adicionar ${SECAO_LABEL[secao].toLowerCase()}</button>
+      </div>`;
+    };
+    const faltam = SECOES_EXTRAS.filter(s => !abertas.has(s));
+    const addBlocoHTML = faltam.length ? `
+      <div class="culto-blocos">
+        <button class="culto-add-btn culto-add-bloco" onclick="this.parentNode.classList.toggle('aberto')">+ Adicionar bloco</button>
+        <div class="culto-blocos-opcoes">
+          ${faltam.map(s => `<button class="culto-bloco-opcao" onclick="abrirBloco('${chave}','${s}')">${SECAO_LABEL[s]}</button>`).join("")}
+        </div>
+      </div>` : "";
 
     const itensHTML = principais.length
       ? principais.map(x => louvorRowHTML(chave, x.l, x.i)).join("")
@@ -1520,13 +1565,6 @@ function renderCultos() {
     const ceiaHTML = ceia.length
       ? ceia.map(x => louvorRowHTML(chave, x.l, x.i)).join("")
       : `<div class="culto-empty">Nenhum louvor da Ceia.</div>`;
-
-    const secaoCeiaHTML = temCeia ? `
-      <div class="culto-secao culto-secao-ceia">
-        <div class="culto-secao-label">Ceia</div>
-        <div class="culto-secao-bd">${ceiaHTML}</div>
-        <button class="culto-add-btn culto-add-secao" onclick="abrirCultoModal('${chave}','ceia')">+ Adicionar ceia</button>
-      </div>` : "";
 
     const col = document.createElement("div");
     col.className = "culto-col";
@@ -1574,17 +1612,10 @@ function renderCultos() {
       ${escalaHTML}
       <div class="culto-col-bd">${itensHTML}</div>
       <button class="culto-add-btn" onclick="abrirCultoModal('${chave}')">+ Adicionar louvor</button>
-      <div class="culto-secao culto-secao-pos">
-        <div class="culto-secao-label">Pós-palavra</div>
-        <div class="culto-secao-bd">${posHTML}</div>
-        <button class="culto-add-btn culto-add-secao" onclick="abrirCultoModal('${chave}','pos')">+ Adicionar pós-palavra</button>
-      </div>
-      ${secaoCeiaHTML}
-      <div class="culto-secao">
-        <div class="culto-secao-label">Ofertório</div>
-        <div class="culto-secao-bd">${ofertorioHTML}</div>
-        <button class="culto-add-btn culto-add-secao" onclick="abrirCultoModal('${chave}','ofertorio')">+ Adicionar ofertório</button>
-      </div>
+      ${blocoHTML("pos", posHTML, !posPalavra.length)}
+      ${blocoHTML("ceia", ceiaHTML, !ceia.length)}
+      ${blocoHTML("ofertorio", ofertorioHTML, !ofertorio.length)}
+      ${addBlocoHTML}
       ${metaHTML}`;
     grid.appendChild(col);
   });
@@ -1646,6 +1677,35 @@ async function definirEscalado(chave, valor) {
     dados.ministrante_data = anteriorData;
     renderCultos();
   }
+}
+
+// abre um bloco (Pós-palavra, Ceia ou Ofertório) no cartão do culto
+// e já oferece o primeiro louvor dele
+async function abrirBloco(chave, secao) {
+  if (!isAdmin()) { abrirLogin(); return; }
+  if (!SECOES_EXTRAS.includes(secao)) return;
+  const dados = cultoGarantir(chave);
+  dados.secoes = dados.secoes || [];
+  if (!dados.secoes.includes(secao)) dados.secoes.push(secao);
+  renderCultos();
+  abrirCultoModal(chave, secao);
+  const ok = await salvarCulto(chave);
+  if (!ok) {
+    dados.secoes = dados.secoes.filter(s => s !== secao);
+    renderCultos();
+  }
+}
+
+// tira um bloco vazio do cartão
+async function fecharBloco(chave, secao) {
+  if (!isAdmin()) { toast("Faça login para editar.", true); return; }
+  const dados = cultoGarantir(chave);
+  if ((dados.louvores || []).some(l => secaoDoLouvor(l) === secao)) return;
+  const antes = dados.secoes || [];
+  dados.secoes = antes.filter(s => s !== secao);
+  renderCultos();
+  const ok = await salvarCulto(chave);
+  if (!ok) { dados.secoes = antes; renderCultos(); }
 }
 
 async function removerLouvorCulto(chave, idx) {
